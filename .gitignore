@@ -2,11 +2,11 @@ node_modules/
 build/
 dist/
 coverage/
+.vercel/
 .DS_Store
+Thumbs.db
 desktop.ini
 *.log
 *.tsbuildinfo
 .env*
 !.env.example
-.vercel/
-*.tsbuildinfo

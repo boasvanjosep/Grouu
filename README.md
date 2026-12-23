@@ -1,133 +1,81 @@
 # GROUU
 
-GROUU adalah aplikasi dashboard personal yang membantu Anda mengelola **keuangan**, **jadwal aktivitas**, dan **catatan ide** dalam satu tempat. Proyek ini dibuat responsif, minimalis, dan terhubung dengan **Google Sheets** melalui **Google Apps Script** sebagai backend ringan.
+Aplikasi workspace dashboard pribadi untuk mengelola pencatatan keuangan, jadwal aktivitas, dan catatan blueprint dalam satu antarmuka responsif, terhubung ke Google Sheets melalui Google Apps Script dan proxy serverless Vercel.
 
-[Live Demo](https://grouu.vercel.app/)
+Live demo: https://grouu.vercel.app
 
----
+## Tujuan
 
-## Overview
+Menyediakan workspace harian yang ringan tanpa biaya database terkelola, dengan memanfaatkan Google Sheets pribadi sebagai penyimpanan data utama melalui endpoint proxy yang tervalidasi.
 
-GROUU dirancang untuk menjadi workspace harian yang cepat dan sederhana:
+## Fitur Utama
 
-- mencatat pengeluaran dengan cepat
-- mengatur agenda dan aktivitas
-- menyimpan blueprint notes beserta lampiran
-- memakai Google Sheets sebagai penyimpanan data utama
-
----
-
-## Features
-
-- **Quick Entry Workspace**  
-  Form terpadu untuk input data secara cepat di desktop maupun mobile.
-
-- **Expense Ledger**  
-  Pencatatan keuangan dengan kategori, metode pembayaran, dan format Rupiah.
-
-- **Activity & Agenda Tracker**  
-  Kelola jadwal kegiatan, waktu mulai-selesai, lokasi, dan catatan tambahan.
-
-- **Blueprint Notes**  
-  Simpan ide, referensi, dan file pendukung secara rapi.
-
-- **Google Sheets Integration**  
-  Data disimpan di Google Sheets melalui Google Apps Script, sehingga tidak membutuhkan database tradisional.
-
----
+- Quick Entry Workspace: form input cepat untuk desktop dan mobile.
+- Expense Ledger: pencatatan pengeluaran dengan kategori, metode pembayaran, dan format Rupiah.
+- Activity & Agenda Tracker: pengelolaan jadwal kegiatan, rentang waktu, lokasi, catatan, dan sinkronisasi kalender.
+- Blueprint Notes & Archive: penyimpanan ide, catatan proyek, dan arsip data.
+- Google Sheets Proxy (`api/gas.js`): validasi host `script.google.com/macros/s/.../exec`, batas ukuran payload (4 MB), pemeriksaan header Origin/Referer, dan autentikasi `GROUU_TOKEN`.
 
 ## Tech Stack
 
-- **Frontend:** React + TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS
-- **Icons:** Lucide React
-- **Backend / Storage:** Google Apps Script + Google Sheets
+- Frontend: React, TypeScript, Vite, Tailwind CSS, Lucide React
+- Backend Proxy: Vercel Serverless Function (`api/gas.js`)
+- Storage: Google Sheets + Google Apps Script
 
----
+## Struktur Folder
 
-## Project Structure
+```text
+GROUU/
+├── api/
+│   └── gas.js                # Serverless proxy & validasi ke Google Apps Script
+├── src/
+│   ├── components/           # BottomNav, Sidebar, Toast
+│   ├── pages/                # Dashboard, QuickEntry, Tasks, Archive
+│   ├── services/             # Klien API ke proxy GAS
+│   ├── utils/                # Validator URL Google Apps Script
+│   ├── config.ts             # Penyimpanan konfigurasi workspace (localStorage)
+│   ├── types.ts              # Definisi tipe data
+│   └── App.tsx               # Root aplikasi
+├── .env.example              # Template variabel lingkungan
+├── index.html
+├── package.json
+└── vite.config.ts
+```
 
-Struktur utama project:
+## Cara Menjalankan Lokal
 
-- `src/` — source frontend
-- `api/` — endpoint/proxy backend
-- `index.html`
-- `vite.config.ts`
-- `package.json`
-- `.env.example`
-- `.gitignore`
-
----
-
-## Requirements
-
-- Node.js
-- npm
-
----
-
-## Installation
+Prasyarat: Node.js (v18+) dan npm.
 
 ```bash
 git clone https://github.com/boasvanjosep/GROUU.git
 cd GROUU
 npm install
-```
-
----
-
-## Development
-
-```bash
 npm run dev
 ```
 
-Pada konfigurasi saat ini, Vite berjalan di **port 3000** dan host `0.0.0.0`.
+Vite berjalan pada port `3000` (`http://localhost:3000`).
 
----
-
-## Build
+Perintah lainnya:
 
 ```bash
-npm run build
+npm run build      # Build produksi
+npm run preview    # Pratinjau hasil build
+npm run lint       # Pengecekan tipe TypeScript
 ```
 
-## Preview Build
+## Konfigurasi Google Sheets
 
-```bash
-npm run preview
-```
+Untuk menghubungkan ke Google Sheets milik sendiri, siapkan:
+1. URL Web App Google Apps Script (`https://script.google.com/macros/s/.../exec`)
+2. Spreadsheet ID, Drive Folder ID, Calendar ID (opsional)
+3. Token autentikasi `GROUU_TOKEN`
 
-## Type Check
+Masukkan konfigurasi tersebut melalui menu pengaturan di aplikasi. Jangan pernah meng-commit `.env` atau token asli ke repository.
 
-```bash
-npm run lint
-```
+## Peran Saya
 
----
+Solo Developer: perancangan antarmuka, integrasi Google Apps Script, pembuatan proxy keamanan Vercel (`api/gas.js`), serta deployment produksi.
 
-## Configuration
+## Lisensi
 
-Untuk menghubungkan aplikasi ke instance Google Sheets milik Anda sendiri, siapkan:
-
-- Spreadsheet ID
-- Drive Folder ID
-- Calendar ID
-- Token autentikasi `GROUU_TOKEN`
-
-Setelah itu, masukkan URL gateway dan token melalui menu konfigurasi di aplikasi.
-
----
-
-## Security Notes
-
-- Jangan commit file `.env` berisi kredensial asli.
-- Simpan token dan ID layanan di tempat yang aman.
-- Pastikan request ke backend selalu divalidasi menggunakan `grouuToken`.
-
----
-
-## License
-
-Released under the **Apache-2.0 License**.
+Dirilis di bawah [Apache License 2.0](LICENSE).
