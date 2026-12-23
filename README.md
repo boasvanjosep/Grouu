@@ -25,7 +25,7 @@ Menyediakan workspace harian yang ringan tanpa biaya database terkelola, dengan 
 ## Struktur Folder
 
 ```text
-GROUU/
+Grouu/
 ├── api/
 │   └── gas.js                # Serverless proxy & validasi ke Google Apps Script
 ├── src/
@@ -47,8 +47,8 @@ GROUU/
 Prasyarat: Node.js (v18+) dan npm.
 
 ```bash
-git clone https://github.com/boasvanjosep/GROUU.git
-cd GROUU
+git clone https://github.com/boasvanjosep/Grouu.git
+cd Grouu
 npm install
 npm run dev
 ```
